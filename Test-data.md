@@ -18,6 +18,6 @@ addArchRGenome("hg38")
 
 Load exemplary data
 ```ruby
-PeakSet <- load("PeakSet.rda")
+PeakSet <- loadRDS("data/PeakSet.rda")
 proj <- load("Exemplary_ArchR_Project/Save-ArchR-Project.rds")
 ```
