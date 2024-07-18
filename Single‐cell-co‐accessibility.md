@@ -13,7 +13,7 @@ proj <- addPeakMatrix(proj, binarize = FALSE)
 ```
 <br />
 
-## Compute single-cell co-accessibiltiy
+## Compute single-cell co-accessibility
 Now, we compute single-cell co-accessibility for each sample separately as our samples consist of homogeneous cells (sampe TNFa treatment timepoint, all G1 cell cycle phase). If you use your own data, you might want to consider selecting homogeneous cell clusters of cell types.
 
 ```ruby
@@ -76,7 +76,33 @@ $HUVEC_TNFa_240min_Rep1    0.0842
 <br />
 
 ## Filter autonomous links of enriched co-accessibility (ACs)
-Have a loot at the number of ACs above background per sample.
+
+```ruby
+p <- ggplot() + theme_minimal() + scale_fill_manual(values = sample_palette)
+for (sample in samples){
+    df <- singlecell_coaccessibility_list[[sample]]$CoAccessibility@elementMetadata
+    df$sample <- sample
+    
+    p <- p + geom_histogram(data = as.data.frame(df),
+             aes(x = correlation, fill = sample), alpha = 0.5)
+}
+```
+TODO include plot
+
+
+```ruby
+AC_list <- list()
+
+for (sample in samples){
+    AC_list[[sample]] <- RWireX::filterCoAccessibility(coAccessibilityLoops = singlecell_coaccessibility_list[[sample]], 
+                                                                  corCutOff = background_coaccessibility_list[[sample]]$BackgroundCutoff, 
+                                                                  onlyPos = TRUE,
+                                                                  perAccess = 5)
+}
+```
+<br />
+
+Have a look at the number of ACs above background per sample.
 
 ```ruby
 lapply(AC_list, function(x){length(x$CoAccessibility)})
