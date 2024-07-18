@@ -58,13 +58,14 @@ for (sample in samples){
 }
 ```
 <br />
-We can have a look at the distribution of background co-accessibility per sample and select appropriate cutoffs.
+We can have a look at the distribution of background co-accessibility per sample and select appropriate cutoffs. We recommend using the 99th percentile of background co-accessibility as lower cutoff to filter for true-positive co-accessible links.
 
 ```ruby
+TODO include plot
 
 ````
 <br />
-Check 99th percentile cutoffs per sample.
+Have a look at these 99th percentile cutoffs from background co-accessibility for each sample.
 
 ```ruby
 lapply(background_coaccessibility_list, function(x){round(x$BackgroundCutoff, 4)})
@@ -89,14 +90,15 @@ $HUVEC_TNFa_240min_Rep    10865
 Here, we selected the exemplary region from our publication.
 
 ```ruby
+### Specify region that you want to plot
 AC_example <- as("chr8:102573784-102880000 ", "GRanges")
 
+### Create a plot with pseudo-bulk browser tracks and AC loops in the region of interest
 p <- RWireX::plotBrowserTrack(proj, 
                               region = AC_example,
                               groupBy = "Sample", 
                               normMethod = "nFrags", 
-                              loops = lapply(AC_list, function(x){x$CoAccessibility}),
-                              pal_loops = colorRampPalette(c("#f0f0f0", "black"))(100))
+                              loops = lapply(AC_list, function(x){x$CoAccessibility}))
 
 grid.newpage(); grid.draw(p)
 ```
