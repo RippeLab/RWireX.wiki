@@ -1,9 +1,18 @@
 Load packages
+
 ```ruby
 library(ArchR)
 library(SpectralTAD)
 library(plotgardener)
 library(RWireX)
+```
+<br />
+
+We will need to set up our R session to use ArchR.
+
+```ruby
+addArchRThreads(threads = 16) 
+addArchRGenome("hg38")
 ```
 <br />
 
