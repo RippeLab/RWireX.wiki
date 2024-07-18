@@ -11,10 +11,10 @@ Note: Please keep the order of installation of these packages, as plotgardener w
 
 ```ruby
 BiocManager::install("plotgardener") # only required for plotCoAccessibilityMap functionality
-ArchR::installExtraPackages()
 ```
 ```ruby
 devtools::install_github("GreenleafLab/ArchR", repos = BiocManager::repositories())
+ArchR::installExtraPackages()
 ```
 ```ruby
 devtools::install_github("dozmorovlab/SpectralTAD")
