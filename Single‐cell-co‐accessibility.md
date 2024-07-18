@@ -107,3 +107,8 @@ grid.newpage(); grid.draw(p)
 <br />
 
 ## Compute AC activities per cell
+
+```ruby
+AC_activities <- getLinkActivityMatrix(proj,
+                                       AC_list$HUVEC_TNFa_0min_Rep1)
+```
