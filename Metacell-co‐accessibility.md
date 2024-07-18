@@ -38,7 +38,11 @@ mcCoacc <- RWireX::getCoAccessibility(proj,
 <br /> 
 
 ## Call contiguous domains of enriched co-accessibility (DCs)
+xyz
 
+```ruby
+domains <- RWireX::getCoAccessibleDomains(mcCoacc)
+```
 <br /> 
 
 ## Visualize DCs by co-accessibility heatmap
