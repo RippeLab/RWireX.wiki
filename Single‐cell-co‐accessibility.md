@@ -1,5 +1,5 @@
 ## Generate peak accessibility matrix
-First, we generate the peak accessibility matrix. For now, we subset our peak set to reduce computational time.
+First, we generate the peak accessibility matrix. For now, we subset our peak set to reduce run time and required resources.
 
 ```ruby
 ### Only take peaks on chromosome 8
@@ -11,50 +11,97 @@ proj <- addPeakSet(proj, peakSet = PeakSet)
 ### Generate peak accessibility matrix without binarizing the counts
 proj <- addPeakMatrix(proj, binarize = FALSE)
 ```
+<br />
 
 ## Compute single-cell co-accessibiltiy
-<br />
 Now, we compute single-cell co-accessibility for each sample separately as our samples consist of homogeneous cells (sampe TNFa treatment timepoint, all G1 cell cycle phase). If you use your own data, you might want to consider selecting homogeneous cell clusters of cell types.
 
 ```ruby
-singlecell_coaccessibility_list <- list()
+scCoacc_list <- list()
 
 for (sample in samples){
     cells <- rownames(proj@cellColData)[proj$Sample == sample];
-    singlecell_coaccessibility_list[[sample]] <- RWireX::getCoAccessibility(proj, 
-                                                                            useMatrix = "PeakMatrix",
-                                                                            cellsToUse = cells,
-                                                                            maxDist = 1e+06, 
-                                                                            AggregationMethod = "single_cell_resolution",
-                                                                            log2Norm = FALSE,
-                                                                            returnLoops = TRUE)
+    scCoacc_list[[sample]] <- RWireX::getCoAccessibility(proj, 
+                                                         useMatrix = "PeakMatrix",
+                                                         cellsToUse = cells,
+                                                         maxDist = 1e+06, 
+                                                         AggregationMethod = "single_cell_resolution",
+                                                         log2Norm = FALSE,
+                                                         returnLoops = TRUE)
 }
 ```
 <br />
 As a sanity check, we can have a look at the number of co-accessible links computed per sample. These should be exactly the same for all samples.
 
 ```ruby
-lapply(singlecell_coaccessibility_list, function(x){length(x$CoAccessibility)})
+lapply(scCoacc_list, function(x){length(x$CoAccessibility)})
 $HUVEC_TNFa_0min_Rep    1838222
 $HUVEC_TNFa_30min_Rep    1838222
 $HUVEC_TNFa_240min_Rep    1838222
 ```
+<br />
 
 ## Compute background co-accessibility
-We want to assess, which of these co-accessible links are true-positive. 
+We want to assess, which of these co-accessible links are true-positive. Again, we compute the background co-accessibility for each sample separately.
 
 ```ruby
-background_coaccessibility_list <- list()
+bgCoacc_list <- list()
 
 for (sample in samples){
     cells <- rownames(proj@cellColData)[proj$Sample == sample];
-    background_coaccessibility_list[[sample]] <- RWireX::getBackgroundCoAccessibility(proj, 
-                                                                            useMatrix = "PeakMatrix",
-                                                                            cellsToUse = cells,
-                                                                            maxDist = 1e+06, 
-                                                                            AggregationMethod = "single_cell_resolution",
-                                                                            log2Norm = FALSE)
+    bgCoacc_list[[sample]] <- RWireX::getBackgroundCoAccessibility(proj, 
+                                                                   useMatrix = "PeakMatrix",
+                                                                   cellsToUse = cells,
+                                                                   maxDist = 1e+06, 
+                                                                   AggregationMethod = "single_cell_resolution",
+                                                                   log2Norm = FALSE)
 }
 ```
+<br />
+We can have a look at the distribution of background co-accessibility per sample and select appropriate cutoffs.
+
+```ruby
+
+````
+<br />
+Check 99th percentile cutoffs per sample.
+
+```ruby
+lapply(background_coaccessibility_list, function(x){round(x$BackgroundCutoff, 4)})
+$HUVEC_TNFa_0min_Rep1    0.0851
+$HUVEC_TNFa_30min_Rep1    0.0835
+$HUVEC_TNFa_240min_Rep1    0.0842
+```
+<br />
 
 ## Filter autonomous links of enriched co-accessibility (ACs)
+Have a loot at the number of ACs above background per sample.
+
+```ruby
+lapply(AC_list, function(x){length(x$CoAccessibility)})
+$HUVEC_TNFa_0min_Rep    10263
+$HUVEC_TNFa_30min_Rep    10968
+$HUVEC_TNFa_240min_Rep    10865
+```
+<br />
+
+## Visualize ACs by loops
+Here, we selected the exemplary region from our publication.
+
+```ruby
+AC_example <- as("chr8:102573784-102880000 ", "GRanges")
+
+p <- RWireX::plotBrowserTrack(proj, 
+                              region = AC_example,
+                              groupBy = "Sample", 
+                              normMethod = "nFrags", 
+                              loops = lapply(AC_list, function(x){x$CoAccessibility}),
+                              pal_loops = colorRampPalette(c("#f0f0f0", "black"))(100))
+
+grid.newpage(); grid.draw(p)
+```
+
+%TODO include plot
+<br />
+
+## Compute AC activities per cell
