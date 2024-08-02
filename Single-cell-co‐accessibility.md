@@ -75,6 +75,8 @@ for (sample in samples){
              aes(x = correlation, color = sample)) +
              geom_vline(xintercept = bgCoacc_list[[sample]]$BackgroundCutoff)
 }
+
+p
 ```
 <img src="https://github.com/RippeLab/RWireX/blob/master/figures/05_AC_BackgroundCoAccessibility.jpg" width="400">
 <br />
@@ -91,7 +93,7 @@ $HUVEC_TNFa_240min_Rep1    0.1992
 ```
 <br />
 
-Now, we can filter for co-accessible links above background co-accessibility cutoffs.
+Now, we can filter for high-confidence co-accessible links. We select high-confidence co-accessible links using a lower cutoff for correlation coefficients from the background distribution, a lower cutoff for percent accessible cells (frequency of link occurence in single cells) and only selecting links with positively correlated peak accessibility.
 
 ```r
 AC_list <- list()
@@ -117,7 +119,7 @@ $HUVEC_TNFa_240min_Rep    10099
 <br />
 
 ## Visualize ACs by loops
-We visualize ACs by loops. The color of loops reflects the correlation coefficient, while the height of loops reflects the frequency of the AC occurence in single cells. Here, we selected an exemplary region on chromosome 8 from our publication.
+We visualize ACs by loops. The color of loops reflects the correlation coefficient, while the height of loops reflects the frequency of the AC occurence in single cells. Here, we selected an exemplary region on chromosome 8 from our preprint.
 
 ```r
 ### Define genomic region to plot
