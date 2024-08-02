@@ -1,4 +1,4 @@
-Welcome to the RWireX wiki!
+## Welcome to the RWireX wiki!
 
 Here you can find information on installation, functions and vignettes on how to run the RWireX workflows. <br />
 
