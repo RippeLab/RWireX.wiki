@@ -7,16 +7,18 @@ Additionally, it depends on the following packages:
 > * plotgardener (>= 1.6.2)
 <br />
 <br />
-Note: Please keep the order of installation of these packages, as plotgardener will introduce conflicting dependencies otherwise.
-
-```ruby
+```r
+install.packages("devtools")
+install.packages("BiocManager")
+```
+```r
 BiocManager::install("plotgardener") # only required for plotCoAccessibilityMap functionality
 ```
-```ruby
+```r
 devtools::install_github("GreenleafLab/ArchR", repos = BiocManager::repositories())
 ArchR::installExtraPackages()
 ```
-```ruby
+```r
 devtools::install_github("dozmorovlab/SpectralTAD")
 ```
 <br />
@@ -25,6 +27,6 @@ devtools::install_github("dozmorovlab/SpectralTAD")
 
 
 Finally, you can install RWireX:
-```ruby
+```r
 devtools::install_github("RippeLab/RWireX")
 ```
