@@ -21,6 +21,9 @@ proj <- addTileMatrix(proj, tileSize = 10000, binarize = FALSE,
 Next, we compute metacell co-accessibility across all samples. If you use your own data, you might want to consider selecting multiple cell clusters or cell types for combined analysis.
 
 ```r
+### Get samples
+samples <- unique(proj$Sample)
+
 ### Define number of cells per metacell
 numCellsPerMetacell <- 10
 
