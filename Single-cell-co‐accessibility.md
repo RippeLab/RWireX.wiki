@@ -1,3 +1,5 @@
+We'll use the [test data](https://github.com/RippeLab/RWireX/wiki/Test-data) to compute single cell co-accessibility.
+
 ## Generate peak accessibility matrix
 First, we generate the peak accessibility matrix. For now, we subset our peak set to chromosome 8 to reduce run time and required resources.
 
@@ -142,7 +144,7 @@ AC_activities <- getLinkActivityMatrix(proj,
                                        regionSubset = AC_example)
 ```
 
-Visualize AC activities by heatmap.
+We can visualize AC activities by heatmap and find that some co-accessible links are active in almost all cells, while others appear to be less frequent. We find that some of these rare co-accessible links are commonly active together.
 ```r
 ### Get dataframe of AC activities
 df <- reshape2::melt(as.matrix(AC_activities))
@@ -159,4 +161,4 @@ p <- ggplot(df, aes(x = Var2, y = Var1, fill = value)) +
           geom_tile() + xlab("Cells")
 p
 ```
-!!!PLOT
+<img src="https://github.com/RippeLab/RWireX/blob/master/figures/07_ACactivities.jpg" width="600">
