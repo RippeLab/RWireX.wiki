@@ -29,7 +29,7 @@ numCellsPerMetacell <- 10
 
 ### Define number of metacells
 totalCells <- nrow(proj@cellColData)
-numMetacells <- 0.9 * totalCells / numCellsPerAggregate
+numMetacells <- 0.9 * totalCells / numCellsPerMetacell
 
 ### Run co-accessibility analysis
 mcCoacc <- RWireX::getCoAccessibility(proj, 
