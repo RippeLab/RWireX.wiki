@@ -56,7 +56,8 @@ Have a look at the called DCs.
 
 ```r
 DCs
-
+```
+```r
 GRanges object with 238 ranges and 2 metadata columns:
         seqnames              ranges strand |     Level coaccessibility_score
            <Rle>           <IRanges>  <Rle> | <numeric>             <numeric>
