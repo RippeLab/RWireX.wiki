@@ -89,7 +89,8 @@ Have a look at these 99th percentile cutoffs from background co-accessibility fo
 
 ```r
 lapply(bgCoacc_list, function(x){round(x$BackgroundCutoff, 4)})
-
+```
+```r
 $HUVEC_TNFa_0min_Rep1    0.1865
 $HUVEC_TNFa_30min_Rep1    0.1872
 $HUVEC_TNFa_240min_Rep1    0.1992
@@ -114,7 +115,8 @@ Have a look at the number of ACs above background per sample.
 
 ```r
 lapply(AC_list, function(x){length(x$CoAccessibility)})
-
+```
+```r
 $HUVEC_TNFa_0min_Rep    8263
 $HUVEC_TNFa_30min_Rep    8428
 $HUVEC_TNFa_240min_Rep    10099
