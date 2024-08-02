@@ -21,6 +21,9 @@ proj <- addPeakMatrix(proj, binarize = FALSE)
 Next, we compute single cell co-accessibility for each sample separately, as each sample consists of cells from one TNFa treatment time point. For each sample, we previously selected for a homogeneous population of cells in G1 cell cycle state. If you use your own data, you might want to consider selecting homogeneous cell clusters or cell types for separate analyses.
 
 ```r
+### Get samples
+samples <- unique(proj$Sample)
+
 scCoacc_list <- list()
 
 for (sample in samples){
