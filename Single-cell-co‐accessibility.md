@@ -1,4 +1,6 @@
 We'll use the [test data](https://github.com/RippeLab/RWireX/wiki/Test-data) to compute single cell co-accessibility.
+<br />
+<br />
 
 ## Generate peak accessibility matrix
 First, we generate the peak accessibility matrix. For now, we subset our peak set to chromosome 8 to reduce run time and required resources.
@@ -130,7 +132,7 @@ p <- RWireX::plotBrowserTrack(proj,
 
 grid.newpage(); grid.draw(p)
 ```
-<img src="https://github.com/RippeLab/RWireX/blob/master/figures/06_ACloops.pdf" width="600">
+<img src="https://github.com/RippeLab/RWireX/blob/master/figures/06_ACloops.jpeg" width="600">
 <br />
 <br />
 
