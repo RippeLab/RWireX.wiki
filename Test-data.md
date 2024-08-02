@@ -27,5 +27,5 @@ data_paths <- downloadVignetteData()
 
 ```r
 proj <- loadArchRProject(data_paths$proj)
-peaks <- readRDS(data_paths$peaks)
+PeakSet <- readRDS(data_paths$peaks)
 ```
