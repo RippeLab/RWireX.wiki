@@ -89,3 +89,13 @@ plotCoAccessibilityMap(CoAccessibility = mcCoacc,
                        onlyPos = FALSE, rescale = FALSE)
 ```
 <img src="https://github.com/RippeLab/RWireX/blob/master/figures/05_DCmap.jpeg" width="600">
+<br /> 
+
+```{r}
+pdf("CoAccessibilityMap.pdf"), width = 21, height = 15)
+plotCoAccessibilityMap(CoAccessibility = mcCoacc,
+                       region = DC_example,
+                       annotation = list(DCs = DCs),
+                       onlyPos = FALSE, rescale = FALSE)
+dev.off()
+```
