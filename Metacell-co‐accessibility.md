@@ -92,7 +92,7 @@ plotCoAccessibilityMap(CoAccessibility = mcCoacc,
 <br /> 
 
 ```{r}
-pdf("CoAccessibilityMap.pdf"), width = 21, height = 15)
+pdf("CoAccessibilityMap.pdf", width = 21, height = 15)
 plotCoAccessibilityMap(CoAccessibility = mcCoacc,
                        region = DC_example,
                        annotation = list(DCs = DCs),
