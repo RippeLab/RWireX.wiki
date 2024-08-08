@@ -141,6 +141,12 @@ grid.newpage(); grid.draw(p)
 ```
 <img src="https://github.com/RippeLab/RWireX/blob/master/figures/06_ACloops.jpeg" width="600">
 <br />
+
+```{r}
+pdf("CoAccessibilityLoops.pdf", width = 12, height = 14)
+grid.newpage(); grid.draw(p)
+dev.off()
+```
 <br />
 
 <br />
